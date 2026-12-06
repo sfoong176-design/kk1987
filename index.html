@@ -33,6 +33,11 @@
             padding: 0;
         }
 
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
         body {
             font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
             color: var(--text-dark);
@@ -63,6 +68,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
         }
 
         .logo {
@@ -72,6 +78,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            white-space: nowrap;
         }
 
         .logo .badge-24 {
@@ -95,6 +102,7 @@
             gap: 6px;
             box-shadow: 0 4px 12px rgba(255, 87, 34, 0.3);
             transition: transform 0.2s, background 0.2s;
+            white-space: nowrap;
         }
 
         .header-call-btn:hover {
@@ -127,6 +135,7 @@
             font-size: 0.9rem;
             font-weight: 500;
             margin-bottom: 20px;
+            word-break: keep-all;
         }
 
         .hero h1 {
@@ -231,12 +240,14 @@
             font-weight: 600;
             font-size: 0.95rem;
             margin-bottom: 30px;
+            word-break: keep-all;
         }
 
         .photo-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 20px;
+            width: 100%;
         }
 
         .photo-card {
@@ -248,6 +259,7 @@
             transition: transform 0.25s ease, box-shadow 0.25s ease;
             display: block;
             position: relative;
+            min-width: 0;
         }
 
         .photo-card:hover {
@@ -258,7 +270,7 @@
 
         .photo-thumb {
             width: 100%;
-            height: 220px;
+            aspect-ratio: 4 / 3;
             position: relative;
             overflow: hidden;
             background: #e2e8f0;
@@ -268,6 +280,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center;
             display: block;
             transition: transform 0.3s ease;
         }
@@ -281,39 +294,44 @@
             bottom: 0;
             left: 0;
             right: 0;
-            background: rgba(15, 23, 42, 0.85);
+            background: rgba(15, 23, 42, 0.88);
             color: var(--white);
-            padding: 10px 14px;
-            font-size: 0.9rem;
+            padding: 9px 12px;
+            font-size: 0.88rem;
             font-weight: 700;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 8px;
         }
 
         .call-badge-mini {
             background: var(--accent-color);
-            padding: 3px 9px;
+            padding: 3px 8px;
             border-radius: 4px;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 800;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .photo-caption {
-            padding: 18px 16px;
+            padding: 16px;
         }
 
         .photo-caption h3 {
-            font-size: 1.08rem;
+            font-size: 1.05rem;
             font-weight: 800;
             margin-bottom: 6px;
             color: var(--text-dark);
+            word-break: keep-all;
         }
 
         .photo-caption p {
             font-size: 0.88rem;
             color: var(--text-gray);
             line-height: 1.5;
+            word-break: keep-all;
         }
 
         .article-wrapper {
@@ -346,19 +364,20 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            word-break: keep-all;
         }
 
         .article-wrapper h3::before {
             content: "✔";
             color: var(--primary-color);
             font-weight: 900;
+            flex-shrink: 0;
         }
 
         .article-wrapper p {
             font-size: 1.05rem;
             color: #334155;
             margin-bottom: 18px;
-            text-align: justify;
             word-break: keep-all;
         }
 
@@ -368,6 +387,7 @@
             padding: 22px 25px;
             margin: 28px 0;
             border-radius: 0 10px 10px 0;
+            word-break: keep-all;
         }
 
         .highlight-box strong {
@@ -389,6 +409,7 @@
             font-size: 1.2rem;
             box-shadow: 0 6px 18px rgba(0, 82, 204, 0.25);
             transition: transform 0.2s;
+            word-break: keep-all;
         }
 
         .inline-call-banner:hover {
@@ -479,6 +500,7 @@
             font-size: 1.05rem;
             margin-bottom: 10px;
             display: block;
+            word-break: keep-all;
         }
 
         .tag-list {
@@ -495,6 +517,7 @@
             border-radius: 6px;
             transition: all 0.2s;
             display: inline-block;
+            word-break: keep-all;
         }
 
         .dong-tag:hover {
@@ -545,11 +568,12 @@
             text-align: center;
             padding: 16px 10px;
             font-weight: 800;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             display: flex;
             justify-content: center;
             align-items: center;
             gap: 8px;
+            white-space: nowrap;
         }
 
         .float-call {
@@ -563,19 +587,50 @@
         }
 
         @media (max-width: 992px) {
-            .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+            .photo-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 15px;
+            }
         }
 
         @media (max-width: 768px) {
+            .nav-container { padding: 12px 14px; }
+            .logo { font-size: 1.05rem; gap: 6px; }
+            .logo .badge-24 { font-size: 0.68rem; padding: 2px 6px; }
+            .header-call-btn { padding: 8px 12px; font-size: 0.85rem; }
+            .hero { padding: 50px 16px; }
             .hero h1 { font-size: 1.85rem; }
-            .article-wrapper { padding: 25px 20px; }
-            .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-            .photo-thumb { height: 175px; }
+            .hero p { font-size: 1rem; }
+            .btn-main-call { font-size: 1.1rem; padding: 15px 24px; width: 100%; justify-content: center; }
+            .btn-sms { font-size: 1rem; padding: 14px 20px; width: 100%; justify-content: center; }
+            .container { padding: 45px 16px; }
+            .section-title h2 { font-size: 1.55rem; }
+            .article-wrapper { padding: 25px 18px; }
+            .article-wrapper h2 { font-size: 1.35rem; }
+            .photo-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+            .call-overlay {
+                padding: 7px 10px;
+                font-size: 0.78rem;
+            }
+            .photo-caption {
+                padding: 12px;
+            }
+            .tags-container { padding: 20px 16px; }
             #region-map { height: 320px; }
+            .floating-bar a { font-size: 0.92rem; padding: 14px 6px; }
         }
 
         @media (max-width: 480px) {
-            .photo-grid { grid-template-columns: 1fr; }
+            .photo-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 14px;
+            }
+            .photo-thumb {
+                aspect-ratio: 16 / 10;
+            }
         }
     </style>
 </head>
@@ -621,7 +676,14 @@
             <div class="photo-grid">
                 <a href="tel:01077143650" class="photo-card js-call-link" title="클릭 시 전화 연결">
                     <div class="photo-thumb">
-                        <img src="https://%ED%95%98%EC%88%98%EA%B5%AC%EC%A7%80%EC%A1%B4.com/images/pressure/blog-cases/case-02.webp?v=202608241344" alt="하수구 고압세척 장비 작업 현장" loading="lazy">
+                        <img
+                            src="./images/work-01.webp"
+                            data-fallback="https://%ED%95%98%EC%88%98%EA%B5%AC%EC%A7%84%EC%A1%B4.com/images/pressure/blog-cases/case-02.webp?v=202608241344"
+                            alt="하수구 고압세척 장비 작업 현장"
+                            loading="eager"
+                            decoding="async"
+                            onerror="if(!this.dataset.tried && this.dataset.fallback){this.dataset.tried='1';this.src=this.dataset.fallback;}else{this.style.display='none';}"
+                        >
                         <div class="call-overlay">
                             <span class="js-phone-text">010-7714-3650</span>
                             <span class="call-badge-mini">전화연결</span>
@@ -635,7 +697,14 @@
 
                 <a href="tel:01077143650" class="photo-card js-call-link" title="클릭 시 전화 연결">
                     <div class="photo-thumb">
-                        <img src="https://cdn.imweb.me/thumbnail/20250724/4416f6f7f8af8.jpg" alt="싱크대 하수구 배관 뚫기 작업 모습" loading="lazy">
+                        <img
+                            src="./images/work-02.jpg"
+                            data-fallback="https://cdn.imweb.me/thumbnail/20250724/4416f6f7f8af8.jpg"
+                            alt="싱크대 하수구 배관 뚫기 작업 모습"
+                            loading="eager"
+                            decoding="async"
+                            onerror="if(!this.dataset.tried && this.dataset.fallback){this.dataset.tried='1';this.src=this.dataset.fallback;}else{this.style.display='none';}"
+                        >
                         <div class="call-overlay">
                             <span class="js-phone-text">010-7714-3650</span>
                             <span class="call-badge-mini">전화연결</span>
@@ -649,7 +718,14 @@
 
                 <a href="tel:01077143650" class="photo-card js-call-link" title="클릭 시 전화 연결">
                     <div class="photo-thumb">
-                        <img src="https://stockofficial.co.kr/wp-content/uploads/2026/01/5%ED%95%98%EC%88%98%EA%B5%AC-%EB%B0%B0%EA%B4%80-%EC%A0%90%EA%B2%80-%EC%B2%AD%EC%86%8C-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EC%A4%91-%EB%B0%9C%EA%B2%AC%EB%90%98%EB%8A%94-%EC%9D%B4%EC%83%81-%EC%A7%95%ED%9B%84-%ED%8F%AC%EC%B0%A9-1024x824-optimized.webp" alt="싱크대 하수구 흡입 및 배관 점검 작업" loading="lazy">
+                        <img
+                            src="./images/work-03.webp"
+                            data-fallback="https://stockofficial.co.kr/wp-content/uploads/2026/01/5%ED%95%98%EC%88%98%EA%B5%AC-%EB%B0%B0%EA%B4%80-%EC%A0%90%EA%B2%80-%EC%B2%AD%EC%86%8C-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EC%A4%91-%EB%B0%9C%EA%B2%AC%EB%90%98%EB%8A%94-%EC%9D%B4%EC%83%81-%EC%A7%95%ED%9B%84-%ED%8F%AC%EC%B0%A9-1024x824-optimized.webp"
+                            alt="싱크대 하수구 흡입 및 배관 점검 작업"
+                            loading="eager"
+                            decoding="async"
+                            onerror="if(!this.dataset.tried && this.dataset.fallback){this.dataset.tried='1';this.src=this.dataset.fallback;}else{this.style.display='none';}"
+                        >
                         <div class="call-overlay">
                             <span class="js-phone-text">010-7714-3650</span>
                             <span class="call-badge-mini">전화연결</span>
@@ -663,7 +739,14 @@
 
                 <a href="tel:01077143650" class="photo-card js-call-link" title="클릭 시 전화 연결">
                     <div class="photo-thumb">
-                        <img src="https://www.%EC%A0%84%EB%B6%81%ED%95%98%EC%88%98%EA%B5%AC%EB%A7%89%ED%9E%98.com/_next/image?url=%2Fimages%2Fservice-highpressure.png&w=1920&q=75" alt="맨홀 및 대형 하수관 고압세척 출동 작업" loading="lazy">
+                        <img
+                            src="./images/work-04.png"
+                            data-fallback="https://www.%EC%A0%84%EB%B6%81%ED%95%98%EC%88%98%EA%B5%AC%EB%A7%89%ED%9E%98.com/_next/image?url=%2Fimages%2Fservice-highpressure.png&w=1920&q=75"
+                            alt="맨홀 및 대형 하수관 고압세척 출동 작업"
+                            loading="eager"
+                            decoding="async"
+                            onerror="if(!this.dataset.tried && this.dataset.fallback){this.dataset.tried='1';this.src=this.dataset.fallback;}else{this.style.display='none';}"
+                        >
                         <div class="call-overlay">
                             <span class="js-phone-text">010-7714-3650</span>
                             <span class="call-badge-mini">전화연결</span>
@@ -701,7 +784,7 @@
             </a>
 
             <h2>2. 주요 공간별 하수구막힘 유형과 전문 해결 공법</h2>
-            
+
             <h3>싱크대 하수구막힘 (유지방·기름 슬러지 경화 현상)</h3>
             <p>
                 가정집과 식당에서 가장 흔하게 의뢰가 들어오는 분야가 바로 싱크대 하수구막힘입니다. 설거지 과정에서 흘러들어간 식용유, 육류 기름, 국물류는 배수구 트랩을 통과할 때는 따뜻한 액체 상태이지만, 차가운 바닥 하수 배관 속으로 들어가면서 온도가 급격히 낮아져 하얗고 딱딱한 돌덩어리 형태의 유지방 슬러지로 굳어지게 됩니다. 시중에서 판매하는 액체형 배수구 세정제나 뜨거운 물을 붓는 민간요법은 표면의 얇은 기름막만 일시적으로 녹일 뿐, 배관 깊숙이 1~5미터 이상 쌓인 기름 덩어리를 제거하지 못합니다. 오히려 뜨거운 물이 기름을 더 깊은 곳으로 밀어 넣어 완전히 배관을 폐쇄시키는 역효과를 낳기도 합니다. 저희는 최신 배관 내시경 카메라로 기름 슬러지의 위치와 두께를 정확히 파악한 뒤, 초고속 회전 체인 노커가 장착된 플렉스 샤프트 장비로 배관 벽면의 기름때를 100% 분쇄하고 석션기로 잔여물을 흡입하여 새 배관과 동일한 통수 능력을 복원합니다.
@@ -865,222 +948,188 @@
                 areas: {
                     "분당구": ["분당동", "수내동", "정자동", "율동", "서현동", "이매동", "야탑동", "판교동", "삼평동", "백현동", "금곡동", "궁내동", "동원동", "구미동", "운중동", "대장동"],
                     "수정구": ["신흥동", "태평동", "수진동", "단대동", "산성동", "양지동", "복정동", "창곡동", "고등동", "시흥동"],
-                    "중원구": ["성남동", "중앙동", "금광동", "은행동", "상대원동", "여수동", "도촌동", "하대원동"]
+                    "중원구": ["성남동", "중앙동", "금광동", "은행동", "상대원동", "하대원동", "도촌동", "여수동", "갈현동"]
                 }
             },
             "용인시": {
                 center: [37.2411, 127.1776],
                 zoom: 11,
                 points: [
-                    { name: "수지구·죽전·풍덕천 거점", lat: 37.3221, lng: 127.0977 },
-                    { name: "기흥구·동백·보정 거점", lat: 37.2747, lng: 127.1150 },
-                    { name: "처인구·역북·김량장 거점", lat: 37.2343, lng: 127.2013 }
+                    { name: "수지구·죽전·동천 거점", lat: 37.3222, lng: 127.0978 },
+                    { name: "기흥구·동백·보정 거점", lat: 37.2804, lng: 127.1149 },
+                    { name: "처인구·용인시내·역북 거점", lat: 37.2344, lng: 127.2016 }
                 ],
                 areas: {
-                    "수지구": ["풍덕천동", "죽전동", "동천동", "고기동", "신봉동", "성복동", "상현동"],
-                    "기흥구": ["신갈동", "구갈동", "상갈동", "하갈동", "보라동", "지곡동", "공세동", "고매동", "농서동", "서천동", "영덕동", "언남동", "마북동", "청덕동", "동백동", "중동", "상하동", "보정동"],
-                    "처인구": ["김량장동", "역북동", "삼가동", "남동", "유방동", "고림동", "마평동", "운학동", "호동", "해곡동", "포곡읍", "모현읍", "이동읍", "남사읍", "원삼면", "백암면", "양지면"]
+                    "수지구": ["풍덕천동", "신봉동", "동천동", "고기동", "상현동", "성복동", "죽전동"],
+                    "기흥구": ["신갈동", "구갈동", "상갈동", "보라동", "하갈동", "영덕동", "기흥동", "서천동", "농서동", "동백동", "중동", "상하동", "마북동", "보정동", "청덕동"],
+                    "처인구": ["김량장동", "역북동", "삼가동", "남동", "마평동", "운학동", "호동", "해곡동", "포곡읍", "모현읍", "이동읍", "남사읍", "원삼면", "백암면", "양지면"]
                 }
             },
             "화성시": {
-                center: [37.1995, 126.8312],
+                center: [37.1996, 126.8312],
                 zoom: 11,
                 points: [
-                    { name: "동탄1·2신도시 거점", lat: 37.2006, lng: 127.0768 },
-                    { name: "병점·진안·봉담 거점", lat: 37.2072, lng: 127.0332 },
-                    { name: "향남·남양읍 거점", lat: 37.1322, lng: 126.9205 }
+                    { name: "동탄1·동탄2 거점", lat: 37.2006, lng: 127.0750 },
+                    { name: "병점·진안·반월 거점", lat: 37.2067, lng: 127.0324 },
+                    { name: "향남·봉담·남양 거점", lat: 37.1322, lng: 126.9125 }
                 ],
                 areas: {
-                    "동탄권역": ["반송동", "석우동", "능동", "청계동", "영천동", "오산동", "목동", "산척동", "장지동", "송동", "방교동", "금곡동", "신동"],
-                    "병점·봉담권역": ["진안동", "병점동", "기안동", "배양동", "황계동", "송산동", "안녕동", "반월동", "봉담읍", "정남면"],
-                    "향남·남양·서부권": ["향남읍", "남양읍", "우정읍", "매송면", "비봉면", "마도면", "송산면", "서신면", "팔탄면", "장안면", "새솔동"]
+                    "동탄권역": ["반송동", "석우동", "능동", "청계동", "영천동", "오산동", "방교동", "금곡동", "송동", "산척동", "장지동", "목동", "신동"],
+                    "병점·기배·화산": ["병점동", "진안동", "반월동", "기안동", "배양동", "안녕동", "송산동", "황계동", "반정동"],
+                    "향남·봉담·남양": ["향남읍", "봉담읍", "남양읍", "우정읍", "매송면", "비봉면", "마도면", "송산면", "서신면", "팔탄면", "장안면", "양감면", "정남면"]
                 }
             },
             "고양시": {
                 center: [37.6584, 126.8320],
                 zoom: 11,
                 points: [
-                    { name: "일산동구·장항·백석 거점", lat: 37.6586, lng: 126.7749 },
-                    { name: "일산서구·주엽·대화 거점", lat: 37.6752, lng: 126.7506 },
-                    { name: "덕양구·화정·행신·삼송 거점", lat: 37.6373, lng: 126.8326 }
+                    { name: "일산동구·일산서구 거점", lat: 37.6587, lng: 126.7702 },
+                    { name: "덕양구·화정·행신·원흥 거점", lat: 37.6378, lng: 126.8323 }
                 ],
                 areas: {
-                    "일산동구": ["식사동", "중산동", "정발산동", "장항동", "마두동", "백석동", "풍동", "산황동", "사리현동", "지영동", "설문동", "문봉동", "성석동"],
+                    "일산동구": ["식사동", "중산동", "정발산동", "마두동", "장항동", "백석동", "풍동", "산황동", "사리현동", "지영동", "설문동", "문봉동"],
                     "일산서구": ["일산동", "주엽동", "탄현동", "대화동", "덕이동", "가좌동", "구산동", "법곳동"],
-                    "덕양구": ["주교동", "원당동", "신원동", "원흥동", "도내동", "성사동", "북한동", "효자동", "지축동", "오금동", "삼송동", "동산동", "용두동", "벽제동", "선유동", "고양동", "대자동", "관산동", "내유동", "토당동", "내곡동", "대장동", "화정동", "강매동", "행주내동", "행주외동", "신평동", "행신동", "화전동", "현천동", "덕은동", "향동동"]
+                    "덕양구": ["주교동", "원신동", "흥도동", "성사동", "효자동", "삼송동", "창릉동", "화전동", "대덕동", "행신동", "행주동", "강매동", "오금동", "도내동", "고양동", "관산동", "내유동", "동산동", "토당동", "화정동", "원흥동", "지축동"]
                 }
             },
             "서울시": {
                 center: [37.5665, 126.9780],
                 zoom: 11,
                 points: [
-                    { name: "강남·서초·송파 거점", lat: 37.4979, lng: 127.0276 },
-                    { name: "강서·양천·구로·영등포 거점", lat: 37.5509, lng: 126.8495 },
-                    { name: "마포·은평·서대문·용산 거점", lat: 37.5663, lng: 126.9016 },
-                    { name: "노원·도봉·강북·성북 거점", lat: 37.6542, lng: 127.0568 }
+                    { name: "강남·서초·송파·강동 거점", lat: 37.4979, lng: 127.0276 },
+                    { name: "마포·서대문·은평 거점", lat: 37.5663, lng: 126.9019 },
+                    { name: "영등포·구로·금천·양천 거점", lat: 37.5172, lng: 126.9030 },
+                    { name: "성동·광진·동대문·중랑 거점", lat: 37.5634, lng: 127.0369 },
+                    { name: "종로·중구·용산 거점", lat: 37.5641, lng: 126.9979 }
                 ],
                 areas: {
-                    "강남·서초·송파·강동": ["역삼동", "논현동", "압구정동", "청담동", "삼성동", "대치동", "신사동", "도곡동", "개포동", "서초동", "반포동", "방배동", "잠원동", "양재동", "잠실동", "신천동", "풍납동", "송파동", "석촌동", "삼전동", "가락동", "문정동", "장지동", "천호동", "길동", "둔촌동", "명일동", "고덕동", "암사동"],
-                    "강서·양천·구로·영등포·관악": ["화곡동", "발산동", "마곡동", "방화동", "등촌동", "염창동", "가양동", "목동", "신정동", "신월동", "구로동", "신도림동", "가리봉동", "고척동", "개봉동", "오류동", "여의도동", "영등포동", "당산동", "문래동", "신길동", "대림동", "봉천동", "신림동", "사당동", "상도동", "노량진동"],
-                    "마포·은평·용산·종로·성동": ["서교동", "합정동", "망원동", "연남동", "공덕동", "아현동", "상암동", "응암동", "불광동", "갈현동", "대조동", "연신내", "이태원동", "한남동", "청파동", "왕십리동", "성수동", "금호동", "옥수동", "자양동", "구의동", "화양동", "군자동", "중곡동"],
-                    "노원·도봉·강북·성북·중랑": ["상계동", "중계동", "하계동", "공릉동", "월계동", "창동", "쌍문동", "방학동", "도봉동", "미아동", "번동", "수유동", "길음동", "돈암동", "정릉동", "장위동", "석관동", "면목동", "상봉동", "중화동", "묵동", "망우동", "신내동"]
+                    "강남·서초·송파·강동": ["역삼동", "삼성동", "청담동", "논현동", "대치동", "서초동", "반포동", "방배동", "잠실동", "송파동", "가락동", "문정동", "천호동", "길동", "둔촌동", "명일동"],
+                    "마포·서대문·은평": ["합정동", "망원동", "연남동", "상암동", "공덕동", "신촌동", "연희동", "홍제동", "불광동", "갈현동", "응암동", "역촌동", "녹번동"],
+                    "영등포·구로·금천·양천": ["여의도동", "영등포동", "당산동", "문래동", "구로동", "신도림동", "가산동", "독산동", "시흥동", "목동", "신정동"],
+                    "성동·광진·동대문·중랑": ["성수동", "왕십리동", "행당동", "구의동", "자양동", "화양동", "장안동", "전농동", "답십리동", "면목동", "상봉동", "중화동"],
+                    "종로·중구·용산": ["종로1~6가", "혜화동", "평창동", "명동", "을지로", "충무로", "회현동", "이태원동", "한남동", "후암동", "청파동", "용산동"]
                 }
             }
         };
 
-        document.addEventListener("DOMContentLoaded", function () {
-            const region = SITE_CONFIG.regionKeyword.trim();
-            const shortRegion = region.replace(/(특별시|광역시|특별자치시|시|군|구)$/, "") || region;
-            const phone = SITE_CONFIG.phoneNumber.trim();
-            const cleanPhone = phone.replace(/[^0-9]/g, "");
+        (function initRegionalPage() {
+            const rawRegion = (SITE_CONFIG.regionKeyword || "인천시").trim();
+            const shortRegion = rawRegion.replace(/(시|도|군|구)$/g, "") || rawRegion;
+            const phoneText = (SITE_CONFIG.phoneNumber || "010-7714-3650").trim();
+            const phoneDigits = phoneText.replace(/[^0-9]/g, "");
 
-            document.title = `${region} 하수구막힘 24시 긴급출동 해결센터 | ${phone}`;
+            const regionData = REGION_DATABASE[rawRegion] || REGION_DATABASE["인천시"];
+
+            document.title = `${rawRegion} 하수구막힘 24시 긴급출동 해결센터 | ${phoneText}`;
             const metaDesc = document.getElementById("meta-desc");
-            if (metaDesc) {
-                metaDesc.setAttribute("content", `${region} 전 지역 하수구막힘, 싱크대막힘, 변기막힘, 배관고압세척 24시 긴급출동 전문업체. 최신 내시경 장비 완비, 뚫지 못하면 0원. 즉시 상담 ${phone}`);
-            }
             const metaKeywords = document.getElementById("meta-keywords");
+            if (metaDesc) {
+                metaDesc.setAttribute(
+                    "content",
+                    `${rawRegion} 전 지역 하수구막힘, 싱크대막힘, 변기막힘, 배관고압세척 24시 긴급출동 전문업체. 최신 내시경 장비 완비, 뚫지 못하면 0원. 즉시 상담 ${phoneText}`
+                );
+            }
             if (metaKeywords) {
-                metaKeywords.setAttribute("content", `${region}하수구막힘, ${shortRegion}하수구막힘, ${region}싱크대막힘, ${region}변기막힘, ${region}고압세척, ${phone}`);
+                metaKeywords.setAttribute(
+                    "content",
+                    `${rawRegion}하수구막힘, ${shortRegion}하수구막힘, ${rawRegion}싱크대막힘, ${rawRegion}변기막힘, ${rawRegion}고압세척, ${phoneText}`
+                );
             }
 
-            document.querySelectorAll(".js-region").forEach(el => {
-                el.textContent = region;
+            document.querySelectorAll(".js-region").forEach((el) => {
+                el.textContent = rawRegion;
             });
-            document.querySelectorAll(".js-region-short").forEach(el => {
+            document.querySelectorAll(".js-region-short").forEach((el) => {
                 el.textContent = shortRegion;
             });
-
-            document.querySelectorAll(".js-phone-text").forEach(el => {
-                el.textContent = phone;
+            document.querySelectorAll(".js-phone-text").forEach((el) => {
+                el.textContent = phoneText;
             });
-            document.querySelectorAll(".js-call-link").forEach(el => {
-                el.setAttribute("href", `tel:${cleanPhone}`);
+            document.querySelectorAll(".js-call-link").forEach((el) => {
+                el.setAttribute("href", `tel:${phoneDigits}`);
             });
-            document.querySelectorAll(".js-sms-link").forEach(el => {
-                el.setAttribute("href", `sms:${cleanPhone}?body=${encodeURIComponent(region + " 하수구막힘 방문 견적 문의드립니다.")}`);
+            document.querySelectorAll(".js-sms-link").forEach((el) => {
+                el.setAttribute("href", `sms:${phoneDigits}`);
             });
 
-            const activeData = REGION_DATABASE[region] || REGION_DATABASE[shortRegion + "시"] || {
-                center: [37.5665, 126.9780],
-                zoom: 11,
-                points: [
-                    { name: `${region} 중심 출동 거점`, lat: 37.5665, lng: 126.9780 }
-                ],
-                areas: {
-                    [`${region} 전 지역`]: [`${shortRegion}시내`, `${shortRegion}전지역`, `${shortRegion}상가`, `${shortRegion}아파트`, `${shortRegion}빌라`, `${shortRegion}원룸`, `${shortRegion}식당`]
-                }
-            };
+            renderTags(rawRegion, shortRegion, phoneDigits, regionData.areas);
+            initMap(rawRegion, regionData);
+        })();
 
-            const tagsContainer = document.getElementById("tags-container");
-            if (tagsContainer) {
-                tagsContainer.innerHTML = "";
-                Object.keys(activeData.areas).forEach(guName => {
-                    const groupDiv = document.createElement("div");
-                    groupDiv.className = "gu-tag-group";
+        function renderTags(rawRegion, shortRegion, phoneDigits, areas) {
+            const container = document.getElementById("tags-container");
+            if (!container || !areas) return;
 
-                    const titleSpan = document.createElement("span");
-                    titleSpan.className = "gu-tag-title";
-                    titleSpan.textContent = `📍 ${region} ${guName} 하수구막힘 출동 지역`;
-                    groupDiv.appendChild(titleSpan);
+            container.innerHTML = "";
+            Object.entries(areas).forEach(([groupName, dongs]) => {
+                const groupDiv = document.createElement("div");
+                groupDiv.className = "gu-tag-group";
 
-                    const listDiv = document.createElement("div");
-                    listDiv.className = "tag-list";
+                const titleEl = document.createElement("span");
+                titleEl.className = "gu-tag-title";
+                titleEl.textContent = `■ ${rawRegion} ${groupName} 하수구막힘·고압세척 출동 가능 지역`;
+                groupDiv.appendChild(titleEl);
 
-                    activeData.areas[guName].forEach(dong => {
-                        const tagLink = document.createElement("a");
-                        tagLink.href = `tel:${cleanPhone}`;
-                        tagLink.className = "dong-tag";
-                        tagLink.textContent = `#${dong}하수구막힘`;
-                        listDiv.appendChild(tagLink);
-                    });
+                const tagList = document.createElement("div");
+                tagList.className = "tag-list";
 
-                    groupDiv.appendChild(listDiv);
-                    tagsContainer.appendChild(groupDiv);
+                dongs.forEach((dong) => {
+                    const link = document.createElement("a");
+                    link.className = "dong-tag";
+                    link.href = `tel:${phoneDigits}`;
+                    link.title = `${rawRegion} ${dong} 하수구막힘 긴급출동 전화 연결`;
+                    link.textContent = `#${shortRegion}${dong}하수구막힘 #${dong}싱크대막힘 #${dong}변기막힘 #${dong}고압세척`;
+                    tagList.appendChild(link);
                 });
-            }
 
-            const mapContainer = document.getElementById("region-map");
-            const controlsContainer = document.getElementById("map-controls");
+                groupDiv.appendChild(tagList);
+                container.appendChild(groupDiv);
+            });
+        }
 
-            if (!mapContainer) return;
+        function initMap(rawRegion, regionData) {
+            const mapEl = document.getElementById("region-map");
+            const controlsEl = document.getElementById("map-controls");
+            if (!mapEl) return;
 
             if (typeof L === "undefined") {
-                mapContainer.innerHTML = `<div class="map-fallback">${region} 전 지역 30분 내 긴급 출동 가능 · 직통전화 ${phone}</div>`;
+                mapEl.innerHTML = `<div class="map-fallback">${rawRegion} 전 지역 30분 내 신속 출동 거점 운영 중<br>상담 전화: ${SITE_CONFIG.phoneNumber}</div>`;
                 return;
             }
 
-            try {
-                const map = L.map("region-map", {
-                    scrollWheelZoom: false
-                }).setView(activeData.center, activeData.zoom);
+            const map = L.map("region-map").setView(regionData.center, regionData.zoom);
 
-                L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-                    attribution: "© OpenStreetMap contributors"
-                }).addTo(map);
+            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                attribution: "© OpenStreetMap contributors",
+                maxZoom: 18
+            }).addTo(map);
 
-                activeData.points.forEach(pt => {
-                    const marker = L.marker([pt.lat, pt.lng]).addTo(map);
-                    marker.bindPopup(
-                        `<div style="text-align:center; padding:4px;">` +
-                        `<strong>${pt.name}</strong><br>` +
-                        `<a href="tel:${cleanPhone}" style="display:inline-block; margin-top:6px; background:#ff5722; color:#fff; padding:4px 10px; border-radius:4px; font-weight:bold; text-decoration:none;">📞 ${phone} 연결</a>` +
-                        `</div>`
-                    );
-                });
+            const markers = [];
+            (regionData.points || []).forEach((pt, idx) => {
+                const marker = L.marker([pt.lat, pt.lng])
+                    .addTo(map)
+                    .bindPopup(`<strong>${rawRegion} ${pt.name}</strong><br>24시 긴급출동: <a href="tel:${SITE_CONFIG.phoneNumber.replace(/[^0-9]/g, "")}">${SITE_CONFIG.phoneNumber}</a>`);
 
-                function focusLocation(lat, lng, title, zoomLevel, btnElement) {
-                    map.flyTo([lat, lng], zoomLevel, { duration: 0.8 });
-                    L.popup()
-                        .setLatLng([lat, lng])
-                        .setContent(
-                            `<div style="text-align:center; padding:4px;">` +
-                            `<strong>${title}</strong><br>` +
-                            `<a href="tel:${cleanPhone}" style="display:inline-block; margin-top:6px; background:#ff5722; color:#fff; padding:4px 10px; border-radius:4px; font-weight:bold; text-decoration:none;">📞 ${phone} 즉시연결</a>` +
-                            `</div>`
-                        )
-                        .openOn(map);
-
-                    if (controlsContainer) {
-                        controlsContainer.querySelectorAll(".gu-btn").forEach(b => b.classList.remove("active"));
-                    }
-                    if (btnElement) btnElement.classList.add("active");
+                if (idx === 0) {
+                    marker.openPopup();
                 }
+                markers.push({ pt, marker });
 
-                if (controlsContainer) {
-                    controlsContainer.innerHTML = "";
-
-                    const allBtn = document.createElement("button");
-                    allBtn.type = "button";
-                    allBtn.className = "gu-btn active";
-                    allBtn.textContent = `${region} 전체`;
-                    allBtn.addEventListener("click", function () {
-                        focusLocation(activeData.center[0], activeData.center[1], `${region} 전체 출동권역`, activeData.zoom, allBtn);
+                if (controlsEl) {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = idx === 0 ? "gu-btn active" : "gu-btn";
+                    btn.textContent = pt.name;
+                    btn.addEventListener("click", () => {
+                        controlsEl.querySelectorAll(".gu-btn").forEach((b) => b.classList.remove("active"));
+                        btn.classList.add("active");
+                        map.setView([pt.lat, pt.lng], 13, { animate: true });
+                        marker.openPopup();
                     });
-                    controlsContainer.appendChild(allBtn);
-
-                    activeData.points.forEach(pt => {
-                        const btn = document.createElement("button");
-                        btn.type = "button";
-                        btn.className = "gu-btn";
-                        btn.textContent = pt.name.replace(" 출동 거점", "").replace(" 거점", "");
-                        btn.addEventListener("click", function () {
-                            focusLocation(pt.lat, pt.lng, pt.name, 13, btn);
-                        });
-                        controlsContainer.appendChild(btn);
-                    });
+                    controlsEl.appendChild(btn);
                 }
-            } catch (err) {
-                mapContainer.innerHTML = `<div class="map-fallback">${region} 전 지역 30분 내 긴급 출동 가능 · 직통전화 ${phone}</div>`;
-            }
-        });
+            });
+        }
     </script>
 </body>
 </html>
-
-
-
-
-
-
-
