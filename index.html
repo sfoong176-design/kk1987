@@ -1007,7 +1007,136 @@
                     "마포·서대문·은평": ["합정동", "망원동", "연남동", "상암동", "공덕동", "신촌동", "연희동", "홍제동", "불광동", "갈현동", "응암동", "역촌동", "녹번동"],
                     "영등포·구로·금천·양천": ["여의도동", "영등포동", "당산동", "문래동", "구로동", "신도림동", "가산동", "독산동", "시흥동", "목동", "신정동"],
                     "성동·광진·동대문·중랑": ["성수동", "왕십리동", "행당동", "구의동", "자양동", "화양동", "장안동", "전농동", "답십리동", "면목동", "상봉동", "중화동"],
-                    "종로·중구·용산": ["종로1~6가", "혜화동", "평창동", "명동", "을지로", "충무로", "회현동", "이태원동", "한남동",인천하수구 1
+                    "종로·중구·용산": ["종로1~6가", "혜화동", "평창동", "명동", "을지로", "충무로", "회현동", "이태원동", "한남동", "후암동", "청파동", "용산동"]
+                }
+            }
+        };
+
+        (function initRegionalPage() {
+            const rawRegion = (SITE_CONFIG.regionKeyword || "인천시").trim();
+            const shortRegion = rawRegion.replace(/(시|도|군|구)$/g, "") || rawRegion;
+            const phoneText = (SITE_CONFIG.phoneNumber || "010-7714-3650").trim();
+            const phoneDigits = phoneText.replace(/[^0-9]/g, "");
+
+            const regionData = REGION_DATABASE[rawRegion] || REGION_DATABASE["인천시"];
+
+            document.title = `${rawRegion} 하수구막힘 24시 긴급출동 해결센터 | ${phoneText}`;
+            const metaDesc = document.getElementById("meta-desc");
+            const metaKeywords = document.getElementById("meta-keywords");
+            if (metaDesc) {
+                metaDesc.setAttribute(
+                    "content",
+                    `${rawRegion} 전 지역 하수구막힘, 싱크대막힘, 변기막힘, 배관고압세척 24시 긴급출동 전문업체. 최신 내시경 장비 완비, 뚫지 못하면 0원. 즉시 상담 ${phoneText}`
+                );
+            }
+            if (metaKeywords) {
+                metaKeywords.setAttribute(
+                    "content",
+                    `${rawRegion}하수구막힘, ${shortRegion}하수구막힘, ${rawRegion}싱크대막힘, ${rawRegion}변기막힘, ${rawRegion}고압세척, ${phoneText}`
+                );
+            }
+
+            document.querySelectorAll(".js-region").forEach((el) => {
+                el.textContent = rawRegion;
+            });
+            document.querySelectorAll(".js-region-short").forEach((el) => {
+                el.textContent = shortRegion;
+            });
+            document.querySelectorAll(".js-phone-text").forEach((el) => {
+                el.textContent = phoneText;
+            });
+            document.querySelectorAll(".js-call-link").forEach((el) => {
+                el.setAttribute("href", `tel:${phoneDigits}`);
+            });
+            document.querySelectorAll(".js-sms-link").forEach((el) => {
+                el.setAttribute("href", `sms:${phoneDigits}`);
+            });
+
+            renderTags(rawRegion, shortRegion, phoneDigits, regionData.areas);
+            initMap(rawRegion, regionData);
+        })();
+
+        function renderTags(rawRegion, shortRegion, phoneDigits, areas) {
+            const container = document.getElementById("tags-container");
+            if (!container || !areas) return;
+
+            container.innerHTML = "";
+            Object.entries(areas).forEach(([groupName, dongs]) => {
+                const groupDiv = document.createElement("div");
+                groupDiv.className = "gu-tag-group";
+
+                const titleEl = document.createElement("span");
+                titleEl.className = "gu-tag-title";
+                titleEl.textContent = `■ ${rawRegion} ${groupName} 하수구막힘·고압세척 출동 가능 지역`;
+                groupDiv.appendChild(titleEl);
+
+                const tagList = document.createElement("div");
+                tagList.className = "tag-list";
+
+                dongs.forEach((dong) => {
+                    const link = document.createElement("a");
+                    link.className = "dong-tag";
+                    link.href = `tel:${phoneDigits}`;
+                    link.title = `${rawRegion} ${dong} 하수구막힘 긴급출동 전화 연결`;
+                    link.textContent = `#${shortRegion}${dong}하수구막힘 #${dong}싱크대막힘 #${dong}변기막힘 #${dong}고압세척`;
+                    tagList.appendChild(link);
+                });
+
+                groupDiv.appendChild(tagList);
+                container.appendChild(groupDiv);
+            });
+        }
+
+        function initMap(rawRegion, regionData) {
+            const mapEl = document.getElementById("region-map");
+            const controlsEl = document.getElementById("map-controls");
+            if (!mapEl) return;
+
+            if (typeof L === "undefined") {
+                mapEl.innerHTML = `<div class="map-fallback">${rawRegion} 전 지역 30분 내 신속 출동 거점 운영 중<br>상담 전화: ${SITE_CONFIG.phoneNumber}</div>`;
+                return;
+            }
+
+            const map = L.map("region-map").setView(regionData.center, regionData.zoom);
+
+            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                attribution: "© OpenStreetMap contributors",
+                maxZoom: 18
+            }).addTo(map);
+
+            const markers = [];
+            (regionData.points || []).forEach((pt, idx) => {
+                const marker = L.marker([pt.lat, pt.lng])
+                    .addTo(map)
+                    .bindPopup(`<strong>${rawRegion} ${pt.name}</strong><br>24시 긴급출동: <a href="tel:${SITE_CONFIG.phoneNumber.replace(/[^0-9]/g, "")}">${SITE_CONFIG.phoneNumber}</a>`);
+
+                if (idx === 0) {
+                    marker.openPopup();
+                }
+                markers.push({ pt, marker });
+
+                if (controlsEl) {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = idx === 0 ? "gu-btn active" : "gu-btn";
+                    btn.textContent = pt.name;
+                    btn.addEventListener("click", () => {
+                        controlsEl.querySelectorAll(".gu-btn").forEach((b) => b.classList.remove("active"));
+                        btn.classList.add("active");
+                        map.setView([pt.lat, pt.lng], 13, { animate: true });
+                        marker.openPopup();
+                    });
+                    controlsEl.appendChild(btn);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+<!-- 페이지 맨 아래 사업자 정보 푸터 -->
+<footer class="biz-footer" aria-label="사업자 정보">
+  <p class="biz-footer__text">
+    인천하수구 1
 인천하수구막힘 2
 인천하수구뚫음 3
 인천하수구뚫는곳 4
@@ -2006,136 +2135,9 @@
 인천시수도배관해빙 997
 인천시수도꼭지교체 998
 인천시수전교체 999
-인천시수전수리 1000 "후암동", "청파동", "용산동"]
-                }
-            }
-        };
-
-        (function initRegionalPage() {
-            const rawRegion = (SITE_CONFIG.regionKeyword || "인천시").trim();
-            const shortRegion = rawRegion.replace(/(시|도|군|구)$/g, "") || rawRegion;
-            const phoneText = (SITE_CONFIG.phoneNumber || "010-7714-3650").trim();
-            const phoneDigits = phoneText.replace(/[^0-9]/g, "");
-
-            const regionData = REGION_DATABASE[rawRegion] || REGION_DATABASE["인천시"];
-
-            document.title = `${rawRegion} 하수구막힘 24시 긴급출동 해결센터 | ${phoneText}`;
-            const metaDesc = document.getElementById("meta-desc");
-            const metaKeywords = document.getElementById("meta-keywords");
-            if (metaDesc) {
-                metaDesc.setAttribute(
-                    "content",
-                    `${rawRegion} 전 지역 하수구막힘, 싱크대막힘, 변기막힘, 배관고압세척 24시 긴급출동 전문업체. 최신 내시경 장비 완비, 뚫지 못하면 0원. 즉시 상담 ${phoneText}`
-                );
-            }
-            if (metaKeywords) {
-                metaKeywords.setAttribute(
-                    "content",
-                    `${rawRegion}하수구막힘, ${shortRegion}하수구막힘, ${rawRegion}싱크대막힘, ${rawRegion}변기막힘, ${rawRegion}고압세척, ${phoneText}`
-                );
-            }
-
-            document.querySelectorAll(".js-region").forEach((el) => {
-                el.textContent = rawRegion;
-            });
-            document.querySelectorAll(".js-region-short").forEach((el) => {
-                el.textContent = shortRegion;
-            });
-            document.querySelectorAll(".js-phone-text").forEach((el) => {
-                el.textContent = phoneText;
-            });
-            document.querySelectorAll(".js-call-link").forEach((el) => {
-                el.setAttribute("href", `tel:${phoneDigits}`);
-            });
-            document.querySelectorAll(".js-sms-link").forEach((el) => {
-                el.setAttribute("href", `sms:${phoneDigits}`);
-            });
-
-            renderTags(rawRegion, shortRegion, phoneDigits, regionData.areas);
-            initMap(rawRegion, regionData);
-        })();
-
-        function renderTags(rawRegion, shortRegion, phoneDigits, areas) {
-            const container = document.getElementById("tags-container");
-            if (!container || !areas) return;
-
-            container.innerHTML = "";
-            Object.entries(areas).forEach(([groupName, dongs]) => {
-                const groupDiv = document.createElement("div");
-                groupDiv.className = "gu-tag-group";
-
-                const titleEl = document.createElement("span");
-                titleEl.className = "gu-tag-title";
-                titleEl.textContent = `■ ${rawRegion} ${groupName} 하수구막힘·고압세척 출동 가능 지역`;
-                groupDiv.appendChild(titleEl);
-
-                const tagList = document.createElement("div");
-                tagList.className = "tag-list";
-
-                dongs.forEach((dong) => {
-                    const link = document.createElement("a");
-                    link.className = "dong-tag";
-                    link.href = `tel:${phoneDigits}`;
-                    link.title = `${rawRegion} ${dong} 하수구막힘 긴급출동 전화 연결`;
-                    link.textContent = `#${shortRegion}${dong}하수구막힘 #${dong}싱크대막힘 #${dong}변기막힘 #${dong}고압세척`;
-                    tagList.appendChild(link);
-                });
-
-                groupDiv.appendChild(tagList);
-                container.appendChild(groupDiv);
-            });
-        }
-
-        function initMap(rawRegion, regionData) {
-            const mapEl = document.getElementById("region-map");
-            const controlsEl = document.getElementById("map-controls");
-            if (!mapEl) return;
-
-            if (typeof L === "undefined") {
-                mapEl.innerHTML = `<div class="map-fallback">${rawRegion} 전 지역 30분 내 신속 출동 거점 운영 중<br>상담 전화: ${SITE_CONFIG.phoneNumber}</div>`;
-                return;
-            }
-
-            const map = L.map("region-map").setView(regionData.center, regionData.zoom);
-
-            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-                attribution: "© OpenStreetMap contributors",
-                maxZoom: 18
-            }).addTo(map);
-
-            const markers = [];
-            (regionData.points || []).forEach((pt, idx) => {
-                const marker = L.marker([pt.lat, pt.lng])
-                    .addTo(map)
-                    .bindPopup(`<strong>${rawRegion} ${pt.name}</strong><br>24시 긴급출동: <a href="tel:${SITE_CONFIG.phoneNumber.replace(/[^0-9]/g, "")}">${SITE_CONFIG.phoneNumber}</a>`);
-
-                if (idx === 0) {
-                    marker.openPopup();
-                }
-                markers.push({ pt, marker });
-
-                if (controlsEl) {
-                    const btn = document.createElement("button");
-                    btn.type = "button";
-                    btn.className = idx === 0 ? "gu-btn active" : "gu-btn";
-                    btn.textContent = pt.name;
-                    btn.addEventListener("click", () => {
-                        controlsEl.querySelectorAll(".gu-btn").forEach((b) => b.classList.remove("active"));
-                        btn.classList.add("active");
-                        map.setView([pt.lat, pt.lng], 13, { animate: true });
-                        marker.openPopup();
-                    });
-                    controlsEl.appendChild(btn);
-                }
-            });
-        }
-    </script>
-</body>
-</html>
-<!-- 페이지 맨 아래 사업자 정보 푸터 -->
-<footer class="biz-footer" aria-label="사업자 정보">
-  <p class="biz-footer__text">
-    상호: 하나로네트워크 · 주소: 산호대로955, 세영102-2606 · 이름: 이@상 · 등록: 703-54-00553
+인천시수전수리 1000
+      
+      상호: 하나로네트워크 · 주소: 산호대로955, 세영102-2606 · 이름: 이@상 · 등록: 703-54-00553
   </p>
 </footer>
 
